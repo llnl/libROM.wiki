@@ -1,4 +1,4 @@
-# Quick Start
+# Quick Start (on your local machine)
 
 Docker container [`librom_env`](https://ghcr.io/llnl/librom/librom_env) provides a containerized environment with all the prerequisites for libROM. In order to compile and use libROM in the Docker container, follow these steps:
 
