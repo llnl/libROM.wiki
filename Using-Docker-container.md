@@ -37,9 +37,9 @@ Build the container image file from GitHub Containter Registry:
 ```
 singularity build librom_env docker://ghcr.io/llnl/librom/librom_env:latest
 ```
-Run container shell
+Run container shell with the built container file
 ```
-singularity shell --cleanenv --contain -B ~/libROM:/g/g92/chung28/libROM docker://ghcr.io/llnl/librom/librom_env:latest 
+singularity shell --cleanenv --contain -B ~/libROM:/g/g92/chung28/libROM librom_env
 ```
 
 # Some details
