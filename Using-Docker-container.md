@@ -26,7 +26,7 @@ Some notes about using the Docker container:
 - Any change within the container will not be saved, except those happening in the mounted directory `./libROM`.
 - Any change in `/home/test/libROM` in the container is instantaneously reflected into the actual directory `./libROM`, and vice versa.
 
-# Quartz/Singularity
+# Quartz/Singularity (work in progress)
 Quartz has singularity available in the default path (no module required). If you want to run a Docker container built elsewhere, you will need to convert it to a Singularity format first. Here is an example pulling from GitHub Container Registry:
 ```
 singularity pull librom_env docker://ghcr.io/llnl/librom/librom_env:latest
