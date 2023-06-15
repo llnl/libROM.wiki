@@ -31,6 +31,10 @@ Quartz has singularity available in the default path (no module required). If yo
 ```
 singularity pull librom_env docker://ghcr.io/llnl/librom/librom_env:latest
 ```
+Login with your github username/personal access token for SingularityCE.
+```
+singularity remote login --username your-github-username docker://ghcr.io
+```
 
 # Some details
 
