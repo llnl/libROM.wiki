@@ -26,6 +26,12 @@ Some notes about using the Docker container:
 - Any change within the container will not be saved, except those happening in the mounted directory `./libROM`.
 - Any change in `/home/test/libROM` in the container is instantaneously reflected into the actual directory `./libROM`, and vice versa.
 
+# Quartz/Singularity
+
+```
+singularity pull https://ghcr.io/llnl/librom/librom_env:latest
+```
+
 # Some details
 
 - Machine architecture: `Linux-x86_64`
