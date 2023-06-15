@@ -28,13 +28,14 @@ Some notes about using the Docker container:
 
 # Quartz/Singularity (work in progress)
 Quartz has singularity available in the default path (no module required). If you want to run a Docker container built elsewhere, you will need to convert it to a Singularity format first. Here is an example pulling from GitHub Container Registry.
-First, you **MUST** move to a directory where you have a enough disk quota (`lustre1`, `lustre2`, etc)
-```
-singularity build librom_env docker://ghcr.io/llnl/librom/librom_env:latest
-```
+First, you **MUST** move to a directory where you have a enough disk quota (`lustre1`, `lustre2`, etc).
 Login with your github username/personal access token for SingularityCE.
 ```
 singularity remote login --username your-github-username docker://ghcr.io
+```
+Build the container image file from GitHub Containter Registry:
+```
+singularity build librom_env docker://ghcr.io/llnl/librom/librom_env:latest
 ```
 Run container shell
 ```
