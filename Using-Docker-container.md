@@ -1,4 +1,4 @@
-# Using Docker container
+# Quick Start
 
 Docker container [`librom_env`](https://ghcr.io/llnl/librom/librom_env) provides a containerized environment with all the prerequisites for libROM. In order to compile and use libROM in the Docker container, follow these steps:
 
@@ -26,7 +26,7 @@ Some notes about using the Docker container:
 - Any change within the container will not be saved, except those happening in the mounted directory `./libROM`.
 - Any change in `/home/test/libROM` in the container is instantaneously reflected into the actual directory `./libROM`, and vice versa.
 
-## Some details
+# Some details
 
 - Machine architecture: `Linux-x86_64`
 - From: ubuntu:22.04
