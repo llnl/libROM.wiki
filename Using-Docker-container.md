@@ -35,6 +35,10 @@ Login with your github username/personal access token for SingularityCE.
 ```
 singularity remote login --username your-github-username docker://ghcr.io
 ```
+Run container shell
+```
+singularity shell --cleanenv --contain -B ~/libROM:/g/g92/chung28/libROM docker://ghcr.io/llnl/librom/librom_env:latest 
+```
 
 # Some details
 
