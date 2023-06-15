@@ -12,7 +12,7 @@ git clone https://github.com/LLNL/libROM.git
 ```
 - Launch the Docker container with the cloned repository
 ```
-docker run -it --volume ./libROM:/home/test/libROM dreamer2368/librom_env:latest
+docker run -it --volume ./libROM:/home/test/libROM ghcr.io/llnl/librom/librom_env:latest
 ```
 - This will lead to a terminal with the cloned repository mounted at `~/libROM`. Compile libROM with the pre-set environment variables
 ```
