@@ -26,6 +26,48 @@ Some notes about using the Docker container:
 - Any change within the container will not be saved, except those happening in the mounted directory `./libROM`.
 - Any change in `/home/test/libROM` in the container is instantaneously reflected into the actual directory `./libROM`, and vice versa.
 
+## Using the Docker container locally with VSCode
+
+To facilitate working with the Docker container in VSCode, you can add a custom terminal that will automatically run the Docker container to your workspace settings.
+First, create a bash script that will run on terminal start up:
+
+```
+#!/bin/bash
+#source ~/.bashrc
+
+# Check if the Docker daemon is running and start it if not.
+DOCKER_PS=$(docker ps 2>&1)
+if [[ $DOCKER_PS == *"Cannot connect"* ]]; then
+  echo "Docker daemon is not running. Starting Docker..."
+  open --background -a Docker
+  sleep 5 # Wait for Docker to start up
+  echo "Docker started."
+else
+  echo "Docker daemon is running."
+fi
+
+# Run Docker container
+echo "Opening LibROM container"
+HOSTDIR=$(pwd)
+docker run -it --volume $HOSTDIR:/home/test/libROM ghcr.io/llnl/librom/librom_env:latest
+```
+
+This script will start Docker if it's not running and then run the LibROM image.
+Save the script in a file as `init_bash.sh` in the LibROM main directory and add the following entry to `"terminal.integrated.profiles.osx"` in your workspace settings.
+```
+"librom_bash": {
+				"path": "/bin/bash",
+				"args": [
+					"-l",
+					"init_bash.sh"
+				],
+				"icon": "terminal-bash",
+				"label": "LibROM"
+			},
+```
+
+
+
 # Quartz/Singularity
 Quartz has singularity available in the default path (no module required). If you want to run a Docker container built elsewhere, you will need to convert it to a Singularity format first.
 Before starting, we **strongly** recommend to work in a directory where you have a enough disk quota (`lustre1`, `lustre2`, etc). If in the login node, the container might exceed your disk quota and will not work properly.
