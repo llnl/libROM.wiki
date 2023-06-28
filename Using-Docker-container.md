@@ -52,7 +52,7 @@ HOSTDIR=$(pwd)
 docker run -it --volume $HOSTDIR:/home/test/libROM ghcr.io/llnl/librom/librom_env:latest
 ```
 
-This script will start Docker if it's not running and then run the LibROM image.
+This script will start Docker if it's not running and then run the LibROM container.
 Save the script in a file as `init_bash.sh` in the LibROM main directory and add the following entry to `"terminal.integrated.profiles.osx"` in your workspace settings.
 ```
 "librom_bash": {
@@ -66,7 +66,7 @@ Save the script in a file as `init_bash.sh` in the LibROM main directory and add
 			},
 ```
 
-
+Now you should have an option to open the custom terminal in the VSCode terminal dropdown window.
 
 # Quartz/Singularity
 Quartz has singularity available in the default path (no module required). If you want to run a Docker container built elsewhere, you will need to convert it to a Singularity format first.
