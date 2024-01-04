@@ -3,24 +3,29 @@
 Docker container [`librom_env`](https://ghcr.io/llnl/librom/librom_env) provides a containerized environment with all the prerequisites for libROM. In order to compile and use libROM in the Docker container, follow these steps:
 
 - Pull `librom_env`, with [Docker Desktop](https://www.docker.com/) installed and running
-```
-docker pull ghcr.io/llnl/librom/librom_env:latest
-```
+  ```
+  docker pull ghcr.io/llnl/librom/librom_env:latest
+  ```
+  - **Note:** if using an ARM based system, such as Apple M1/M2 chip Macbooks, an ARM image is available using the `arm64` tag:</p>
+    ```
+    docker pull ghcr.io/llnl/librom/librom_env:arm64
+    ```
+
 - Clone libROM repository
-```
-git clone https://github.com/LLNL/libROM.git
-```
+  ```
+  git clone https://github.com/LLNL/libROM.git
+  ```
 - Launch the Docker container with the cloned repository
-```
-docker run -it --volume ./libROM:/home/test/libROM ghcr.io/llnl/librom/librom_env:latest
-```
+  ```
+  docker run -it --volume ./libROM:/home/test/libROM ghcr.io/llnl/librom/librom_env:latest
+  ```
 - This will lead to a terminal with the cloned repository mounted at `~/libROM`. Compile libROM with the pre-set environment variables
-```
-mkdir build
-cd build
-cmake ~/libROM -DCMAKE_TOOLCHAIN_FILE=${TOOLCHAIN_FILE} -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DUSE_MFEM=${USE_MFEM} -DMFEM_USE_GSLIB=${MFEM_USE_GSLIB}
-make -j 4
-```
+  ```
+  mkdir build
+  cd build
+  cmake ~/libROM -DCMAKE_TOOLCHAIN_FILE=${TOOLCHAIN_FILE} -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DUSE_MFEM=${USE_MFEM} -DMFEM_USE_GSLIB=${MFEM_USE_GSLIB}
+  make -j 4
+  ```
 
 Some notes about using the Docker container:
 - Any change within the container will not be saved, except those happening in the mounted directory `./libROM`.
