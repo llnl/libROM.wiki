@@ -32,5 +32,5 @@ export CXXFLAGS="-mcpu=powerpc64le -mtune=powerpc64le"
 
 The `gnu12-rhel_7_ppc64le_ib_p9-dev.cmake` toolchain can be then used to compile libROM (with MFEM and GSLIB):
 ```sh
-./scripts/compile.sh -d -g -m -t cmake/toolchains/gnu12-rhel_7_ppc64le_ib_p9-dev.cmake
+./scripts/compile.sh -g -m -t cmake/toolchains/gnu12-rhel_7_ppc64le_ib_p9-dev.cmake
 ```
