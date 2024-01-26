@@ -34,3 +34,31 @@ The `gnu12-rhel_7_ppc64le_ib_p9-dev.cmake` toolchain can be then used to compile
 ```sh
 ./scripts/compile.sh -g -m -t cmake/toolchains/gnu12-rhel_7_ppc64le_ib_p9-dev.cmake
 ```
+
+# Running on LC Machines
+
+Depending on which LC system is being used, running MPI applications might require different syntax to interact with the scheduler on the system. LC systems use several different schedulers: SLURM, IBM LSF, or Flux. For more detailed information on running on LC systems, see [running jobs on LC systems](https://hpc.llnl.gov/banks-jobs/running-jobs).
+
+Refer to the sections below for examples of running libROM..
+
+## Quartz
+
+For Intel TOSS 4 machines (Quartz, Ruby, Pascal, etc) the [SLURM](https://hpc.llnl.gov/banks-jobs/running-jobs/slurm-quick-start-guide) scheduler is currently used.
+
+Below is an example of using `srun` to run the libROM `dg_advection_global_rom` example on Quartz with 4 MPI processes.
+```
+srun -N 1 -n 4 --cpu-bind=cores ./dg_advection_global_rom -offline
+```
+
+## Lassen
+
+Lassen uses the IBM [LSF](https://hpc.llnl.gov/banks-jobs/running-jobs/lsf-quick-start-guide) scheduler. `jsrun` or `lrun` are used to run MPI jobs. `lrun` is a LC provided wrapper script around `jsrun`. For backwards compatibility, `srun` is also available as a wrapper to `lrun`.
+
+When running libROM on Lassen, it is highly recommended to add the `-M "-mca coll_hcoll_enable 1 -mca coll_hcoll_np 0 -mca coll ^basic -mca coll ^ibm -HCOLL -FCA"` option to either `lrun` or `jsrun`.
+
+Below is an example of using `jsrun` to run the libROM `dg_advection_global_rom` example on Lassen with 4 tasks.
+```
+jsrun -n 1 -a 4 -c 4 -g 0 -M "-mca coll_hcoll_enable 1 -mca coll_hcoll_np 0 -mca coll ^basic -mca coll ^ibm -HCOLL -FCA" ./dg_advection_global_rom -offline
+```
+
+
