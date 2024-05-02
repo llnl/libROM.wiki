@@ -77,3 +77,42 @@ Each directory corresponds to:
 - `sample_foms`: command script/output/error of the step `sample_foms`
 - `test_fom`: command script/output/error of the step `test_fom`
 
+For the step `test_form`, the results are stored as follows:
+
+<img width="1045" alt="Screenshot 2024-05-02 at 2 32 15 PM" src="https://github.com/LLNL/libROM/assets/16692800/22fc3de8-f99b-4ff6-911e-c79bc4181f10">
+
+- `MERLIN_FINISHED` is an empty text file that indicates the successful run of the step `test_fom`.
+- `test_fom.sh` is the actual command line script that was executed for the step.
+- `test_fom.out` is the output result of executing `test_fom.sh`
+- `test_fom.err` is the error message from executing `test_fom.sh`, if failed. If successful, this file is an empty text file.
+
+### Case 2: running distributed
+If running distributed way, the batch type in `heat_conduction_hdf.yaml` should be set to `flux`. Also the bank and resources should be specified:
+```
+batch:
+   type: flux
+   bank: asccasc
+   queue: pdebug
+   shell: /bin/bash
+   nodes: 1
+```
+
+We first run the configuration file to initiate the workflow,
+```
+merlin run heat_conduction_hdf.yaml
+```
+
+<img width="1728" alt="Screenshot 2024-05-02 at 2 38 40 PM" src="https://github.com/LLNL/libROM/assets/16692800/59473a64-acd4-4815-af18-3dc887cc5c46">
+
+Unlike running locally, this does not start the jobs immediately. Rather, this initiate the *workers* in the server (configured for merlin), staying in the server until the workflow is finished. We then let the workers start the jobs:
+
+```
+merlin run-workers heat_conduction_hdf.yaml
+```
+This will return a similar command-line output as in case 1. Once all the jobs are finished, we should stop the workers,
+
+```
+merlin stop-workers
+```
+
+This will create the same result directory as for the case 1.
