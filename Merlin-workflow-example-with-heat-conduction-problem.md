@@ -22,3 +22,13 @@ merlin can be used locally without any job submission, and in such case no serve
 
 For LC machines, dedicated IT servers can be created and configured. For the detailed instructions, see [LLNL LC confluence page](https://lc.llnl.gov/confluence/display/MERLIN/LaunchIT+Configuration).
 
+# Heat conduction demo
+
+This demo executes the workflow equivalent to `examples/dmd/heat_conduction_hdf.sh`. For detail setup of the workflow, see `examples/merlin/heat_conduction_hdf.yaml`.
+
+## Instruction
+
+### Starting location
+Assuming the libROM is built at `$LIBROM_DIR`, we move to `$LIBROM_DIR/examples/merlin`. We should see two files available,
+
+
