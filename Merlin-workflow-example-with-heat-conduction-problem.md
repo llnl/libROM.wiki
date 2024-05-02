@@ -31,4 +31,49 @@ This demo executes the workflow equivalent to `examples/dmd/heat_conduction_hdf.
 ### Starting location
 Assuming the libROM is built at `$LIBROM_DIR`, we move to `$LIBROM_DIR/examples/merlin`. We should see two files available,
 
+<img width="592" alt="Screenshot 2024-05-02 at 2 16 57 PM" src="https://github.com/LLNL/libROM/assets/16692800/2194c76c-4b17-4e87-9f63-4ad80d650d92">
+
+`heat_conduction_hdf.yaml` is the merlin config file for orchestrating the entire workflow. `heat_conduction_hdf_samples.csv` provides the sample parameter values that will be run in the workflow.
+
+### Case 1: running locally
+If not using the server, we can use merlin locally. We first set up the batch type in `heat_conduction_hdf.yaml`:
+```
+batch:
+   type: local
+```
+
+Simply running the following command will start the workflow: 
+```
+merlin run --local heat_conduction_hdf.yaml
+```
+
+### Results
+
+If the workflow is initiated, whether it is successful or not, a new directory `heat_conduction_hdf_cases` is created:
+
+<img width="855" alt="Screenshot 2024-05-02 at 2 24 42 PM" src="https://github.com/LLNL/libROM/assets/16692800/12e834b4-73f3-47c4-ab0f-844969e3648e">
+
+The result of the workflow we just executed is all stored in a directory tagged with a time stamp, `heat_conduction_hdf_cases/heat_conduction_hdf_20240502-142042`:
+
+<img width="953" alt="Screenshot 2024-05-02 at 2 27 48 PM" src="https://github.com/LLNL/libROM/assets/16692800/c7fdd121-08da-4633-8168-aa1629eedfb7">
+
+This result directory has the following structure:
+```
+   heat_conduction_hdf_cases
+   |- heat_conduction_hdf_$(time_label)
+      |- dmd_data
+      |- dmd_list
+      |- merlin_info
+      |- prepare_dir
+      |- sample_foms
+      |- test_fom
+```
+
+Each directory corresponds to:
+- `dmd_data`: snapshots for the training/test parameter values
+- `dmd_list`: list files for parameter values
+- `merlin_info`: detailed merlin info that corresponds to this run case
+- `prepare_dir`: command script/output/error of the step `prepare_dir`
+- `sample_foms`: command script/output/error of the step `sample_foms`
+- `test_fom`: command script/output/error of the step `test_fom`
 
