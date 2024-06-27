@@ -6,7 +6,7 @@ For TOSS4 machines, refer to the [Quartz section](#quartz) below. For IBM Power9
 
 **Note**: Due to shared directories across the LC machines, please be sure to either clone libROM uniquely for each machine, or if using a single libROM folder, be sure to remove all folders present in `dependencies/` before compiling on a different machine.
 
-## Quartz
+## Quartz/Dane
 
 The `compile.sh` script is setup to for Intel-TOSS4 systems by default using the `default-toss_4_x86_64_ib-librom-dev.cmake` toolchain. This will use the LC system default compilers with MVAPICH and Intel MKL. In most cases, this should be sufficient for compiling on Quartz-like machines, e.g, `./scripts/compile.sh -g -m`.
 
@@ -41,9 +41,9 @@ Depending on which LC system is being used, running MPI applications might requi
 
 Refer to the sections below for examples of running libROM..
 
-## Quartz
+## Quartz/Dane
 
-For Intel TOSS 4 machines (Quartz, Ruby, Pascal, etc) the [SLURM](https://hpc.llnl.gov/banks-jobs/running-jobs/slurm-quick-start-guide) scheduler is currently used.
+For Intel TOSS 4 machines (Quartz, Dane, Ruby, Pascal, etc) the [SLURM](https://hpc.llnl.gov/banks-jobs/running-jobs/slurm-quick-start-guide) scheduler is currently used.
 
 Below is an example of using `srun` to run the libROM `dg_advection_global_rom` example on Quartz with 4 MPI processes.
 ```
